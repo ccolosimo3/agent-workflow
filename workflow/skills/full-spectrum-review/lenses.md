@@ -118,6 +118,9 @@ Find what is missing or wrong in meaning, which a line-by-line read misses.
   sibling not; a new state that existing switches and filters do not handle.
 - Behavior that matches the code's own tests but not the original ask, or that
   changes something observable the ask did not cover.
+- Whether this is worth building as built: would a smaller change, a different
+  owner, or not building it serve the ask better? Raise it as a question for
+  the operator or author, not a defect.
 - Real user behavior and what the user then sees: double click, back button,
   refresh mid-flow, two tabs, deep links, an app backgrounded or offline, and
   switching accounts.

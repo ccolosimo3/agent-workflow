@@ -240,6 +240,6 @@ a new prompt for the matching lens in `lenses.md`.
 ## Credit
 
 Adapted from Bryan Walsh's `full-spectrum-review` skill (shared Nov 3, 2026)
-and risk grid (Oct 15, 2026). `lenses.md` is his text, unchanged; `risk-grid.md`
-is his text. The CLI runner, routes, verifier probe and post-check rules were
-added here.
+and risk grid (Oct 15, 2026). `lenses.md` is his text except one added lens 6
+prompt; `risk-grid.md` is his text. The CLI runner, routes, verifier probe and
+post-check rules were added here.
