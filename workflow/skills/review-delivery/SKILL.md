@@ -72,10 +72,10 @@ proof for disagreements. Continue only while material evidence changes.
 Unavailable helpers permit useful lead work with disclosed topology limits;
 missing required investigation or material proof still prevents approval.
 
-For a large or high-risk integrated delivery, the lead may add an
-operator-selected `full-spectrum-review` sweep as extra challenger evidence.
-Read it only after the blind reports are collected; the lead validates and
-calibrates every item.
+When the operator has selected a `full-spectrum-review` sweep for this
+delivery, the lead reads its report as extra challenger evidence only after the
+blind reports are collected, and validates and calibrates every item. It does
+not count toward the helper cap.
 
 ## Evidence and closure
 
