@@ -119,18 +119,19 @@ process instead.
 
 Each lens agent starts fresh, with no planning, implementation, prior-review,
 or other-lens history. Its prompt carries the frozen target, the goal path,
-resolved authority paths, and the `lenses.md` preamble with only its own
-section. It reads the whole diff, opens the changed files its lens can reach,
-and traces past the diff into callers, consumers, data, and configuration. It
-stays inside its lens, noting at most a one-line pointer for anything critical
-outside it. It may run narrow read-only checks under `KERNEL.md`, follows the
-repository's sensitive-data rules, and does not read existing PR comments or
-bot reviews.
+resolved authority paths, `risk-grid.md`, and the `lenses.md` preamble with
+only its own section. It reads the whole diff, opens the changed files its lens
+can reach, and traces past the diff into callers, consumers, data, and
+configuration. It stays inside its lens, noting at most a one-line pointer for
+anything critical outside it. It may run narrow read-only checks under
+`KERNEL.md`, follows the repository's sensitive-data rules, and does not read
+existing PR comments or bot reviews.
 
 Each returns, without a verdict:
 
 - **Candidates:** `path:line | trigger (concrete input or state) | consequence |
-  evidence (ran, traced, or inferred) | likelihood and impact`, each scored 1–5.
+  evidence (ran, traced, or inferred) | likelihood and impact`, rated with the
+  level names in this skill's `risk-grid.md`. The verifier scores them.
 - **Checked and clear:** the lens prompts it applied and found clean, one line
   each.
 - **Unproven:** material mechanisms it could not confirm, with the cheapest
@@ -148,10 +149,23 @@ boundary: reach the trigger from a supported entry point, check guards
 elsewhere, and run the narrowest decisive check when source alone cannot settle
 it. Disposable probes are what make its findings trustworthy; it prefers one to
 tracing alone when the probe is cheap. Probes stay untracked and are removed,
-leaving the checkout clean at the tip. It applies `REVIEW.md`'s candidate
-admission and severity rules, so pre-existing unrelated defects, speculation,
-and preference drop out. It recommends an action for each finding by trigger
-frequency and practical consequence: blocking, suggestion, or nit.
+leaving the checkout clean at the tip.
+
+`REVIEW.md`'s candidate admission rules are the first filter, so pre-existing
+unrelated defects, speculation, authorized behavior, and preference drop out.
+The verifier then scores each surviving finding on `risk-grid.md`: its
+likelihood in normal production use and its impact give a score from 1 to 10,
+which sets the recommended action.
+
+- **7–10:** blocking.
+- **4–6:** fix if cheap, otherwise document.
+- **1–3:** note, or document as an accepted trade-off.
+
+Three kinds of finding block whatever their score: Critical impact that is at
+least Unlikely, unmet acceptance, and an unauthorized contract or scope change.
+A question for the operator or author, such as whether the change is worth
+building as built, gets no score; the verifier lists it after the scored
+findings with the action `discuss`.
 
 When the conversation already has that independence, such as a coworker PR
 with no authorship history here, it may act as the verifier instead of
@@ -170,8 +184,13 @@ and profile in the existing evidence owner.
 `REPORT.md` contains:
 
 1. **Target:** base, tip, lenses run, and any agent that was unavailable.
-2. **Findings:** highest score first, as `[score likelihood×impact] path:line |
-   lens | issue | trigger | impact | fix | action`, or `none found`.
+2. **Findings:** highest grid score first, as `[score likelihood×impact]
+   path:line | lens | issue | trigger | impact | fix | action`, or
+   `none found`.
+   The score is the grid's 1–10 value and the levels are its names, for example
+   `[7 Possible×Major]`. The action is `blocking`, `fix if cheap`, or `note`.
+   Questions follow as `[question] path:line | lens | question | trigger |
+   impact | options | discuss`.
 3. **Refuted:** each dropped candidate with a one-line reason, so false
    positives stay visible.
 4. **Proof:** checks run with their results, then residual proof with the exact
@@ -220,6 +239,7 @@ a new prompt for the matching lens in `lenses.md`.
 
 ## Credit
 
-Adapted from Bryan Walsh's `full-spectrum-review` skill (shared Nov 3, 2026).
-`lenses.md` is his text, unchanged. The CLI runner, routes, verifier probe and
-post-check rules were added here.
+Adapted from Bryan Walsh's `full-spectrum-review` skill (shared Nov 3, 2026)
+and risk grid (Oct 15, 2026). `lenses.md` is his text, unchanged; `risk-grid.md`
+is his text. The CLI runner, routes, verifier probe and post-check rules were
+added here.
