@@ -171,6 +171,7 @@ You are the "$1" lens agent in a full-spectrum review. You start fresh: no plann
 - **Candidates:** \`path:line | trigger (concrete input or state) | consequence | evidence (ran, traced, or inferred) | likelihood and impact\`. $LEVELS.
 - **Checked and clear:** the lens prompts you applied and found clean, one line each.
 - **Unproven:** material mechanisms you couldn't confirm, with the cheapest check that would settle each.
+- **Questions:** \`path:line | question | why it matters\`, unrated, for a prompt your lens raises as a question for the operator or author, such as whether the change is worth building as built.
 
 **Risk grid:**
 
@@ -189,14 +190,14 @@ You are the fresh verifier for a full-spectrum review. You have no author, revie
 **Authorities:** $AUTH.
 
 **Task:** the lens reports below are candidates, not findings. Merge duplicates, then try to refute each candidate and material unproven item at the real boundary: reach the trigger from a supported entry point, check for guards elsewhere, and run the narrowest decisive check when source alone can't settle it. A cheap disposable probe beats tracing alone. State the discriminating outcome before running a check, and compare base and tip when causality matters. Apply REVIEW.md's candidate admission rules first, so pre-existing unrelated defects, speculation, authorized behavior, and preference drop out.
-**Score and action:** score each surviving finding on the risk grid at the end of this brief. Choose its likelihood in normal production use and its impact from the grid's anchors, read the 1-10 score from the table, and map it to an action: 7-10 *blocking*, 4-6 *fix if cheap*, 1-3 *note*. A finding with Critical impact that is at least Unlikely is *blocking*, and so is unmet acceptance or an unauthorized contract or scope change, whatever the score. A question for the operator or author, such as whether the change is worth building as built, isn't a defect and gets no score: list it after the scored findings with \`[question]\` for the score and *discuss* for the action.
+**Score and action:** score each surviving finding on the risk grid at the end of this brief. Choose its likelihood in normal production use and its impact from the grid's anchors, read the 1-10 score from the table, and map it to an action: 7-10 *blocking*, 4-6 *fix if cheap*, 1-3 *note*. A finding with Critical impact that is at least Unlikely is *blocking*, and so is unmet acceptance or an unauthorized contract or scope change, whatever the score. A question for the operator or author, such as whether the change is worth building as built, isn't a defect and gets no score: list it after the scored findings with \`[question]\` for the score and *discuss* for the action. Carry lens questions through as questions unless they turn out to be a defect or an unauthorized scope change. A residual item REVIEW.md holds on (acceptance or tracked policy requires the proof, or merge would accept an unmitigated fail-open material risk) gets no score either: list it under Proof with the action *hold*.
 **Rules:** probes are disposable and untracked. Prefer a temporary directory outside the checkout; when a tool needs the probe inside it, use an obviously temporary name and remove it. Leave \`git status\` clean and HEAD at the tip. Focused tests are fine; don't edit tracked files, commit, switch branches, install dependencies, start stacks, simulators, or devices, or make provider calls. $SENSITIVE.
 
 **Output, under about 600 words:**
 1. **Target:** base, tip, lenses run, and any lens missing.
-2. **Findings:** highest grid score first, as \`[score likelihood×impact] path:line | lens | issue | trigger | impact | fix | action\`, or "none found". The score is the grid's 1-10 value and the levels are its names, for example \`[7 Possible×Major]\`; the action is \`blocking\`, \`fix if cheap\`, or \`note\`. Questions follow as \`[question] path:line | lens | question | trigger | impact | options | discuss\`.
+2. **Findings:** blocking findings first, then highest grid score, as \`[score likelihood×impact] path:line | lens | issue | trigger | impact | fix | action\`, or "none found". The score is the grid's 1-10 value and the levels are its names, for example \`[7 Possible×Major]\`; the action is \`blocking\`, \`fix if cheap\`, or \`note\`. Questions follow as \`[question] path:line | lens | question | trigger | impact | options | discuss\`.
 3. **Refuted:** each dropped candidate with a one-line reason.
-4. **Proof:** checks run with their results and any temporary files removed; then residual proof, each with the exact check and its owner.
+4. **Proof:** checks run with their results and any temporary files removed; then residual proof, each with the exact check and its owner, and the action \`hold\` on any item REVIEW.md holds on.
 5. **Lens coverage:** one line per lens.
 
 **Risk grid:**

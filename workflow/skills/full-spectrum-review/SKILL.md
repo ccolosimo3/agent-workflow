@@ -136,13 +136,16 @@ Each returns, without a verdict:
   each.
 - **Unproven:** material mechanisms it could not confirm, with the cheapest
   check that would settle each.
+- **Questions:** `path:line | question | why it matters`, unrated, for a prompt
+  the lens raises as a question for the operator or author, such as whether the
+  change is worth building as built.
 
 ## Verification
 
 Collect every lens report on the unchanged tip. Then launch one fresh verifier
 with no author or lens conversation history. It receives the frozen target,
-goal, authority paths, and every candidate and unproven item with the lens that
-raised it.
+goal, authority paths, and every candidate, unproven item, and question with
+the lens that raised it.
 
 The verifier merges duplicates, then tries to refute each candidate at the real
 boundary: reach the trigger from a supported entry point, check guards
@@ -164,8 +167,12 @@ which sets the recommended action.
 Three kinds of finding block whatever their score: Critical impact that is at
 least Unlikely, unmet acceptance, and an unauthorized contract or scope change.
 A question for the operator or author, such as whether the change is worth
-building as built, gets no score; the verifier lists it after the scored
-findings with the action `discuss`.
+building as built, gets no score; the verifier carries each lens question
+through after the scored findings with the action `discuss`, unless it turns
+out to be a defect or an unauthorized scope change. A residual item that
+`REVIEW.md` holds on (acceptance or tracked policy requires the proof, or merge
+would accept an unmitigated fail-open material risk) also gets no score; the
+verifier lists it under Proof with the action `hold`.
 
 When the conversation already has that independence, such as a coworker PR
 with no authorship history here, it may act as the verifier instead of
@@ -184,17 +191,18 @@ and profile in the existing evidence owner.
 `REPORT.md` contains:
 
 1. **Target:** base, tip, lenses run, and any agent that was unavailable.
-2. **Findings:** highest grid score first, as `[score likelihood×impact]
-   path:line | lens | issue | trigger | impact | fix | action`, or
-   `none found`.
-   The score is the grid's 1–10 value and the levels are its names, for example
-   `[7 Possible×Major]`. The action is `blocking`, `fix if cheap`, or `note`.
+2. **Findings:** blocking findings first, then highest grid score, as
+   `[score likelihood×impact] path:line | lens | issue | trigger | impact | fix |
+   action`, or `none found`. The score is the grid's 1–10 value and the levels
+   are its names, for example `[7 Possible×Major]`. The action is `blocking`,
+   `fix if cheap`, or `note`; read it from the action column, since an override
+   can block a low score.
    Questions follow as `[question] path:line | lens | question | trigger |
    impact | options | discuss`.
 3. **Refuted:** each dropped candidate with a one-line reason, so false
    positives stay visible.
 4. **Proof:** checks run with their results, then residual proof with the exact
-   check and owner.
+   check and owner, with the action `hold` on any item `REVIEW.md` holds on.
 5. **Lens coverage:** one line per lens noting what it cleared.
 
 The CLI route always checks the checkout after the verifier, even when no
