@@ -211,10 +211,11 @@ EOF
 }
 
 # Claude lenses: HOST.local.md's CLI shape with only read-only tools. dontAsk denies
-# anything these rules don't allow; project settings (with their broader allows) and
-# MCP servers are not loaded. The deny rules block git/rg options that write or run
-# filters or other programs. Bash also runs in Claude Code's sandbox, which refuses
-# network under dontAsk and here denies writes to the checkout and its git directory.
+# anything no rule allows. Project settings and MCP servers are not loaded, but user
+# settings are, so a user-level allow rule still widens what a lens may run. The deny
+# rules block git/rg options that write or run filters or other programs. Bash also
+# runs in Claude Code's sandbox, which refuses network under dontAsk and denies writes
+# to the checkout and its git directory whatever the allow rules say.
 # Git sees a private copy of the index, so its stat refreshes (git status, git diff)
 # never rewrite the checkout's index.
 CLAUDE_TOOLS='Read,Grep,Glob,Bash'
