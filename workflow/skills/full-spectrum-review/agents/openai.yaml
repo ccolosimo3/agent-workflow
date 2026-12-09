@@ -1,0 +1,6 @@
+interface:
+  display_name: "Full Spectrum Review"
+  short_description: "Sweep a change with six bug-family lenses, then verify"
+  default_prompt: "Use $full-spectrum-review to sweep this change with every review lens."
+policy:
+  allow_implicit_invocation: true
