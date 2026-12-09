@@ -27,6 +27,9 @@ Use `review-delivery` for an explicitly selected review of a complete integrated
 delivery, with risk-selected independent challenge. It reuses the same review
 standards and leaves ordinary inner/outer gates intact; it adds no required stage.
 
+Use `full-spectrum-review` for an operator-selected, advisory multi-lens sweep of
+a committed change; it never replaces inner, outer, or delivery review.
+
 ## Package
 
 - `references/` — portable kernel, workflow, planning, testing, and review

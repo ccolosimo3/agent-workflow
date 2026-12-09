@@ -29,3 +29,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+The `full-spectrum-review` skill is adapted from Bryan Walsh's skill of the
+same name. Its `lenses.md`, `risk-grid.md` and `agents/openai.yaml` are his
+text, except one prompt added to lens 6 in `lenses.md`.

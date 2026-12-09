@@ -87,6 +87,11 @@ against the code, history, and real boundary; agreement is not evidence. Continu
 only while an exchange changes a material candidate, counterexample, or proof.
 One unchanged exchange establishes convergence.
 
+When the operator has selected a `full-spectrum-review` sweep for this PR,
+read its report as extra challenger evidence only after the lead's own blind
+discovery, and validate and calibrate every item. It does not count toward the
+helper cap.
+
 Before raising a material defect that would change the recommendation, run the
 smallest practical local check that could falsify it, even when source tracing
 looks conclusive; reuse existing decisive evidence. Keep any new proof disposable
