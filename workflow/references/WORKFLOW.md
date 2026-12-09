@@ -205,6 +205,9 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
+A `full-spectrum-review` sweep is optional and advisory, selected only by the
+operator. It never replaces inner, outer, or delivery review.
+
 ## Planner ownership and delegation
 
 When a named main planner is active, it alone owns shared program/index state,

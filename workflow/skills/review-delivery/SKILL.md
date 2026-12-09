@@ -72,6 +72,11 @@ proof for disagreements. Continue only while material evidence changes.
 Unavailable helpers permit useful lead work with disclosed topology limits;
 missing required investigation or material proof still prevents approval.
 
+For a large or high-risk integrated delivery, the lead may add an
+operator-selected `full-spectrum-review` sweep as extra challenger evidence.
+Read it only after the blind reports are collected; the lead validates and
+calibrates every item.
+
 ## Evidence and closure
 
 Run narrow proof only when a changed seam or concrete hypothesis can invalidate
