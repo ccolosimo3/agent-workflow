@@ -97,9 +97,11 @@ LENS_FILE=$SKILL_DIR/lenses.md
 [ -r "$LENS_FILE" ] || die 66 "missing $LENS_FILE"
 GRID_FILE=$SKILL_DIR/risk-grid.md
 [ -r "$GRID_FILE" ] || die 66 "missing $GRID_FILE"
-# The grid without its attribution heading, for both prompts.
+# The grid without its attribution heading for the verifier; lenses also lose its
+# Action section, since only the verifier assigns actions.
 GRID=$(awk 'NR == 1 && /^# / { next } started || NF { started = 1; print }' "$GRID_FILE")
-[ -n "$GRID" ] || die 66 "empty $GRID_FILE"
+LENS_GRID=$(printf '%s\n' "$GRID" | awk '/^\*\*Action\*\*/ { exit } { print }')
+[ -n "$GRID" ] && [ -n "$LENS_GRID" ] || die 66 "empty $GRID_FILE"
 
 # Freeze the target: clean checkout at the tip, exact SHAs, merge-base.
 WT=$(git -C "$WT_ARG" rev-parse --show-toplevel 2>/dev/null) || die 65 "$WT_ARG is not a git checkout"
@@ -175,7 +177,7 @@ You are the "$1" lens agent in a full-spectrum review. You start fresh: no plann
 
 **Risk grid:**
 
-$GRID
+$LENS_GRID
 
 ---
 

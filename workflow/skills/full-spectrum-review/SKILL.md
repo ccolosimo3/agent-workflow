@@ -119,8 +119,8 @@ process instead.
 
 Each lens agent starts fresh, with no planning, implementation, prior-review,
 or other-lens history. Its prompt carries the frozen target, the goal path,
-resolved authority paths, `risk-grid.md`, and the `lenses.md` preamble with
-only its own section. It reads the whole diff, opens the changed files its lens
+resolved authority paths, `risk-grid.md` without its Action section, and the
+`lenses.md` preamble with only its own section. It reads the whole diff, opens the changed files its lens
 can reach, and traces past the diff into callers, consumers, data, and
 configuration. It stays inside its lens, noting at most a one-line pointer for
 anything critical outside it. It may run narrow read-only checks under
